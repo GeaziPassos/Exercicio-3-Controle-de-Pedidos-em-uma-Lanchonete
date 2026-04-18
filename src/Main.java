@@ -1,41 +1,25 @@
-import java.util.ArrayList;
+import controller.PedidoController;
+import model.Pedido;
+import model.Produto;
+import service.ProdutoService;
 
 public class Main {
 
   public static void main(String[] args) {
 
-    ArrayList<Pedido> pedidos = new ArrayList<>();
+    ProdutoService produtoService = new ProdutoService();
+    PedidoController controller = new PedidoController();
 
-    Produto p1 = null;
-    Produto p2 = null;
+    Produto p1 = produtoService.cadastrar("X-Burger", "Hamburguer", 18);
+    Produto p2 = produtoService.cadastrar("Refrigerante", "Lata", 6);
 
-    if (!"X-Burger".isEmpty() && 18 >= 0) {
-      p1 = new Produto("X-Burger", "Hamburguer artesanal", 18);
-    }
+    Pedido pedido = controller.criarPedido("18/04/2026");
 
-    if (!"Refrigerante".isEmpty() && 6 >= 0) {
-      p2 = new Produto("Refrigerante", "Lata 350ml", 6);
-    }
+    controller.adicionarProduto(pedido, p1);
+    controller.adicionarProduto(pedido, p2);
 
-    Pedido pedido1 = new Pedido("18/04/2026");
+    controller.finalizar(pedido);
 
-    pedido1.adicionarProduto(p1);
-    pedido1.adicionarProduto(p2);
-
-    if (pedido1.produtos.size() > 0) {
-      pedido1.finalizado = true;
-      pedidos.add(pedido1);
-    }
-
-    double faturamento = 0;
-
-    for (Pedido p : pedidos) {
-      if (p.data.equals("18/04/2026")) {
-        System.out.println("Pedido Total: R$ " + p.valorTotal);
-        faturamento += p.valorTotal;
-      }
-    }
-
-    System.out.println("Faturamento do dia: R$ " + faturamento);
+    controller.consultar("18/04/2026");
   }
 }
